@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Impact Simulator | Carbon Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #f5f9f8; }
+    .container { margin-top: 50px; max-width: 700px; }
+    .plot-img { width: 100%; height: auto; margin-top: 20px; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0,0,0,0.2); background-color: white; padding:10px; }
+    .slider-label { font-weight: bold; margin-top: 15px; }
+    .card { padding: 30px; border-radius: 15px; background-color: white; box-shadow: 0px 5px 15px rgba(0,0,0,0.2); }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">🌍 Carbon Tracker</a>
+      <div>
+        <a class="btn btn-light btn-sm me-2" href="{{ url_for('add_activity') }}">➕ Add Activity</a>
+        <a class="btn btn-light btn-sm me-2" href="{{ url_for('dashboard') }}">📊 Dashboard</a>
+        <a class="btn btn-light btn-sm me-2" href="{{ url_for('impact_simulator') }}">⚙️ Impact Simulator</a>
+        <a class="btn btn-danger btn-sm" href="{{ url_for('logout') }}">🚪 Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h1 class="text-center mb-4">⚡ Impact Simulator</h1>
+      <form method="POST">
+        <div class="mb-3">
+          <label class="slider-label">Transportation Reduction (%)</label>
+          <input type="range" class="form-range" name="transportation" min="0" max="100" step="5" value="100" oninput="this.nextElementSibling.value = this.value">
+          <output>100</output>
+        </div>
+        <div class="mb-3">
+          <label class="slider-label">Energy Reduction (%)</label>
+          <input type="range" class="form-range" name="energy" min="0" max="100" step="5" value="100" oninput="this.nextElementSibling.value = this.value">
+          <output>100</output>
+        </div>
+        <div class="mb-3">
+          <label class="slider-label">Diet & Household Reduction (%)</label>
+          <input type="range" class="form-range" name="diet" min="0" max="100" step="5" value="100" oninput="this.nextElementSibling.value = this.value">
+          <output>100</output>
+        </div>
+        <div class="text-center mt-3">
+          <button type="submit" class="btn btn-success">Simulate Impact</button>
+          <a href="{{ url_for('dashboard') }}" class="btn btn-secondary ms-2">Back to Dashboard</a>
+        </div>
+      </form>
+
+      {% if adjusted_plot %}
+        <img src="data:image/png;base64,{{ adjusted_plot }}" class="plot-img">
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
